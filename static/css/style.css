@@ -3,6 +3,7 @@
    -------------------------------------------------------------------------- */
 :root {
   color-scheme: dark;
+  --header-h: 72px;
   --bg-void: #0a0b0d;
   --bg-surface: #13151a;
   --bg-raised: #191c22;
@@ -27,7 +28,8 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: var(--header-h);
+  overflow-x: clip;
 }
 
 html.lenis {
@@ -36,6 +38,7 @@ html.lenis {
 
 body {
   margin: 0;
+  overflow-x: clip;
   background-color: var(--bg-void);
   background-image:
     linear-gradient(180deg, rgba(10, 11, 13, .52) 0%, rgba(10, 11, 13, .78) 55%, #0a0b0d 100%),
@@ -3876,6 +3879,7 @@ h2 em,
   isolation: isolate;
   width: min(100%, 1440px);
   aspect-ratio: 2.39 / 1;
+  min-height: 720px;
   margin: 0 auto;
   border: 1px solid var(--border-clinical);
   background:
@@ -4538,5 +4542,327 @@ a.pk-archive-cta:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   body::before {
     display: none;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 900px) {
+  .cinema-frame {
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+
+  .intake-layout {
+    height: auto;
+    padding: 1rem clamp(1.75rem, 5vw, 5rem) 2.5rem;
+  }
+
+  .intake-copy {
+    padding: .25rem 0;
+  }
+
+  .intake-copy h1 {
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    line-height: .98;
+  }
+
+  .intake-copy .lede {
+    margin-bottom: 1.2rem;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .telemetry {
+    gap: .6rem 1.2rem;
+    margin: 1rem 0;
+    padding: .75rem 0;
+  }
+
+  .telemetry strong {
+    font-size: 1.2rem;
+  }
+
+  .appointment-card {
+    width: min(100%, 320px);
+    height: clamp(250px, 40vh, 320px);
+  }
+
+  .card-mark {
+    font-size: 8rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .site-header {
+    gap: .75rem;
+    padding-inline: 1.25rem;
+  }
+
+  .site-nav {
+    gap: .65rem;
+  }
+
+  .nav-story-links,
+  .nav-press-links {
+    gap: .55rem;
+  }
+
+  .nav-press-links {
+    padding-left: .65rem;
+  }
+
+  .site-nav a {
+    font-size: .55rem;
+    letter-spacing: .06em;
+    white-space: nowrap;
+  }
+
+  .header-status {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --header-h: 62px;
+  }
+
+  .site-header {
+    position: sticky;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    min-height: var(--header-h);
+    padding: .75rem clamp(1rem, 3vw, 2.5rem);
+  }
+
+  .header-status {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 38px;
+    padding: .4rem 0 .4rem .7rem;
+    border: 0;
+    background: transparent;
+    color: var(--text-main);
+    font-family: var(--font-mono);
+    font-size: .58rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  .nav-toggle-icon {
+    width: 18px;
+    height: 12px;
+    border-top: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-icon {
+    height: 1px;
+    border-bottom: 0;
+    transform: rotate(45deg);
+  }
+
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: grid;
+    grid-column: 1 / -1;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    border-bottom: 1px solid transparent;
+    background: rgba(10, 11, 13, .98);
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: max-height .25s ease, opacity .18s ease, transform .25s ease, border-color .25s ease;
+  }
+
+  .site-nav.is-open {
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    border-bottom-color: var(--border-clinical);
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .nav-story-links,
+  .nav-press-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    padding: .35rem clamp(1rem, 3vw, 2.5rem);
+  }
+
+  .nav-press-links {
+    border-top: 1px solid var(--border-clinical);
+    border-left: 0;
+  }
+
+  .site-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .55rem .25rem;
+    font-size: .62rem;
+  }
+
+  .site-nav a::after {
+    right: auto;
+    bottom: .35rem;
+    width: 28px;
+  }
+}
+
+.intake {
+  position: relative;
+  min-height: calc(100dvh - var(--header-h));
+  padding: clamp(1.25rem, 3vh, 2rem) clamp(1.25rem, 4vw, 3.5rem) clamp(2rem, 5vh, 4rem);
+}
+
+.intake-topline,
+.dossier {
+  width: min(100%, 1320px);
+}
+
+.intake-topline {
+  margin-inline: auto;
+}
+
+.cinema-frame {
+  width: min(100%, 1320px);
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+.intake-layout {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  width: 100%;
+  max-width: 1320px;
+  height: auto;
+  min-height: 0;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 3vw, 3rem) clamp(1.25rem, 4vw, 3.5rem);
+}
+
+.intake-copy {
+  max-width: 58ch;
+  padding: .25rem 0;
+}
+
+.intake-copy h1 {
+  margin-block: .75rem 1.25rem;
+  font-size: clamp(2.4rem, 4.8vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -.025em;
+}
+
+.telemetry {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-block: 1.75rem;
+}
+
+.appointment-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 1.25rem;
+  perspective: 1200px;
+}
+
+.appointment-card {
+  position: relative;
+  width: min(100%, 390px);
+  height: auto;
+  max-height: 62dvh;
+  aspect-ratio: 4 / 5;
+}
+
+.dossier {
+  margin-inline: auto;
+}
+
+@media (max-width: 1200px) {
+  .scene-coordinate {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .intake-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+  }
+
+  .intake-copy {
+    max-width: 100%;
+    grid-row: 1;
+  }
+
+  .appointment-scene {
+    grid-row: 2;
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 768px) and (max-height: 640px) {
+  .intake {
+    padding-top: .75rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .intake-topline {
+    margin-bottom: .5rem;
+  }
+
+  .intake-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    padding: .75rem clamp(1rem, 3vw, 2rem);
+  }
+
+  .intake-copy,
+  .appointment-scene {
+    grid-row: auto;
+  }
+
+  .intake-copy h1 {
+    margin-block: .35rem .65rem;
+    font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+  }
+
+  .intake-copy .lede {
+    margin-bottom: .7rem;
+    font-size: .9rem;
+    line-height: 1.45;
+  }
+
+  .telemetry {
+    gap: .6rem;
+    margin-block: .65rem;
+    padding-block: .45rem;
+  }
+
+  .telemetry strong {
+    font-size: 1rem;
+  }
+
+  .appointment-scene {
+    gap: .75rem;
+  }
+
+  .appointment-card {
+    max-height: 58dvh;
   }
 }
