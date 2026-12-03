@@ -27,6 +27,14 @@ Open <http://127.0.0.1:5000>. The SQLite database is initialized from `schema.sq
 
 The opening appointment scene pushes in as you scroll, and section content reveals from the direction of travel, then recedes when you scroll back. On desktop, the memory-vault artifacts use Lenis and GSAP ScrollTrigger for a pinned 3D depth sequence. If Lenis is unavailable, the vault uses native scrolling; mobile, reduced-motion, and no-GSAP environments keep all artifact cards in a readable vertical layout.
 
+## Deploy on Render
+
+1. Push this repository to GitHub.
+2. In Render, choose **New → Blueprint**, connect the repository, and apply the settings in `render.yaml`.
+3. Wait for the build and deploy to finish, then open the service's `onrender.com` URL. Future pushes to the connected branch deploy automatically.
+
+The included Blueprint uses Render's free web-service plan, which has an ephemeral filesystem. This app stores memories, RSVPs, and collaboration submissions in SQLite, so those records can be lost when the service restarts or redeploys. For persistent submissions, use a paid web service with a persistent disk mounted at `/var/data` and set `DATABASE_PATH=/var/data/database.db` in the service's environment. Render charges for paid services and disks; review current pricing before enabling them.
+
 ## Routes
 
 - `/`, `/oak-tree`, `/collaborate` — the narrative experience and deep links.
