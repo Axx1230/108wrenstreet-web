@@ -1,4 +1,6 @@
 {% extends "base.html" %}
+{% block title %}108 Wren Street — Sci-Fi Short Film About Memory and Love{% endblock %}
+{% block description %}108 Wren Street is an indie sci-fi short film by Josh Oremule. A man enters a memory clinic to erase a love he can't let go. Explore the memory vault and watch the film.{% endblock %}
 {% block scripts %}
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
@@ -187,6 +189,49 @@
       <div class="memory-feed" id="memory-feed" aria-live="polite" aria-busy="false">
         <p class="empty-state">Gathering the memories…</p>
       </div>
+    </div>
+  </div>
+</section>
+<!-- Where to watch: external backlink to the full film + screenings. -->
+{% set watch_url = "https://moviecats.netlify.app/" %}
+{% set watch_platform = "MOVIECATS" %}
+{% set watch_ready = watch_url and watch_url.startswith("https://") %}
+<section class="watch section-shell" id="watch" aria-labelledby="watch-title">
+  <div class="section-heading">
+    <div><p class="eyebrow accent-amber">04 / WHERE TO WATCH</p><h2 id="watch-title">See the film<br><em>in full.</em></h2></div>
+    <span class="section-note">SHORT FILM / SCI-FI DRAMA<br>DIR. JOSH OREMULE</span>
+  </div>
+
+  <div class="watch-box">
+    <div class="watch-copy">
+      <p class="eyebrow">CASE FILE #143 / PUBLIC RELEASE</p>
+      <p class="lede">At Wren Street Memory Services, a client agrees to an extraction that can't be undone. But the memories he came to erase hold more than pain: a small lie, a confession over coffee, a promise made beneath an oak tree. Watch the full short film online, or see it on the big screen at one of our upcoming screenings.</p>
+      <dl class="watch-facts">
+        <div><dt>FORMAT</dt><dd>Short film</dd></div>
+        <div><dt>GENRE</dt><dd>Sci-fi drama</dd></div>
+        <div><dt>LANGUAGE</dt><dd>English</dd></div>
+      </dl>
+    </div>
+
+    <div class="watch-options">
+      {% if watch_ready %}
+        <a class="watch-cta" href="{{ watch_url }}" target="_blank" rel="noopener">
+          <span class="watch-cta-icon" aria-hidden="true">▶</span>
+          <span class="watch-cta-text"><strong>Watch the full film</strong><small>{{ watch_platform }} / STREAM ONLINE</small></span>
+          <span class="watch-cta-arrow" aria-hidden="true">↗</span>
+          <span class="pk-sr-only">(opens in a new tab)</span>
+        </a>
+      {% else %}
+        <span class="watch-cta is-pending" aria-disabled="true">
+          <span class="watch-cta-icon" aria-hidden="true">▶</span>
+          <span class="watch-cta-text"><strong>Full film</strong><small>ONLINE RELEASE / COMING SOON</small></span>
+        </span>
+      {% endif %}
+
+      <a class="watch-link" href="/press#screenings"><span>FESTIVAL &amp; CINEMA SCREENINGS</span><span>RSVP →</span></a>
+      <a class="watch-link" href="/press#trailer"><span>OFFICIAL TRAILER</span><span>PLAY →</span></a>
+      <a class="watch-link" href="/press"><span>PRESS KIT &amp; STILLS</span><span>OPEN →</span></a>
+      <p class="download-note">AVAILABILITY MAY VARY BY REGION.</p>
     </div>
   </div>
 </section>

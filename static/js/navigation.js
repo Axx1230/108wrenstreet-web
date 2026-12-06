@@ -34,6 +34,7 @@
       ["intake", "#intake"],
       ["memory-vault", "#memory-vault"],
       ["oak-tree", "#oak-tree"],
+      ["watch", "#watch"], 
       ["collaborate", "#collaborate"],
     ])
     .map(([key, selector]) => ({ key, element: $(selector) }))

@@ -7,6 +7,33 @@
   <meta name="theme-color" content="#0A0B0D">
   <meta name="description" content="{% block description %}108 Wren Street — an interactive psychological sci-fi film experience.{% endblock %}">
   <title>{% block title %}108 Wren Street — Memory Services{% endblock %}</title>
+  <meta name="keywords" content="{% block keywords %}108 Wren Street, 108 Wren Street film, 108 Wren Street short film, Wren Street Memory Services, Josh Oremule, Josh Oremule director, Noah Lewis editor, Sana Khan sound designer, sci-fi short film, science fiction drama, psychological sci-fi, indie short film, independent film UK, British short film, London short film, student film, short film online, watch short film online, free short film, memory film, film about memory, memory erasure film, memory extraction, erasing memories, forgetting a loved one, love and loss film, grief film, romantic sci-fi, emotional sci-fi drama, films like Eternal Sunshine of the Spotless Mind, interactive film experience, film website, cinematic web experience, memory wall, share a memory, 2026 short film, festival short film, Sci-Fi London, Manchester New Voices, Edinburgh Short Film Night{% endblock %}">
+  <meta name="author" content="Josh Oremule">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{% block canonical %}{{ request.base_url }}{% endblock %}">
+  <meta property="og:type" content="video.movie">
+  <meta property="og:site_name" content="108 Wren Street">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.description() }}">
+  <meta property="og:url" content="{{ request.base_url }}">
+  <meta property="og:image" content="{{ url_for('static', filename='_press_validation/clinic-one.png', _external=True) }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ self.title() }}">
+  <meta name="twitter:description" content="{{ self.description() }}">
+  <meta name="twitter:image" content="{{ url_for('static', filename='_press_validation/clinic-one.png', _external=True) }}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Movie",
+    "name": "108 Wren Street",
+    "description": "At Wren Street Memory Services, a client enters an irreversible memory extraction. As fragments of a life resist being erased, the line between letting go and losing yourself begins to blur.",
+    "genre": ["Science Fiction", "Drama", "Short Film"],
+    "director": { "@type": "Person", "name": "Josh Oremule" },
+    "inLanguage": "en",
+    "url": "{{ request.url_root }}",
+    "potentialAction": { "@type": "WatchAction", "target": "https://moviecats.netlify.app/" }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
@@ -25,6 +52,7 @@
         <a data-nav-key="intake" href="{{ '/#intake' if is_press_page|default(false) else '#intake' }}">Intake</a>
         <a data-nav-key="memory-vault" href="{{ '/#memory-vault' if is_press_page|default(false) else '#memory-vault' }}">Memory vault</a>
         <a data-nav-key="oak-tree" href="{{ '/#oak-tree' if is_press_page|default(false) else '#oak-tree' }}">Oak tree</a>
+        <a data-nav-key="watch" href="{{ '/#watch' if is_press_page|default(false) else '#watch' }}">Watch</a> 
         <a data-nav-key="collaborate" href="{{ '/#collaborate' if is_press_page|default(false) else '#collaborate' }}">Collaborate</a>
       </div>
       <div class="nav-press-links">

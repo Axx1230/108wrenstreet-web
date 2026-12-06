@@ -315,6 +315,30 @@ def create_collaborator():
     get_db().commit()
     return jsonify(submission_id=cursor.lastrowid), 201
 
+@app.get("/robots.txt")
+def robots_txt():
+    """Tell search engines what to crawl and where the sitemap is."""
+    body = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /api/\n"
+        f"Sitemap: {url_for('sitemap_xml', _external=True)}\n"
+    )
+    return body, 200, {"Content-Type": "text/plain; charset=utf-8"}
+
+
+@app.get("/sitemap.xml")
+def sitemap_xml():
+    """List the public pages for search engines."""
+    pages = [url_for("home", _external=True), url_for("press_kit", _external=True)]
+    urls = "".join(f"<url><loc>{page}</loc></url>" for page in pages)
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>'
+    )
+    return xml, 200, {"Content-Type": "application/xml; charset=utf-8"}
+
+
 
 @app.errorhandler(413)
 def request_too_large(_error):

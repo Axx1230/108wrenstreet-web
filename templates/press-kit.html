@@ -7,6 +7,8 @@
 {% endblock %}
 {% block title %}Press &amp; Gallery — 108 Wren Street{% endblock %}
 {% block description %}Press kit, production stills, screening details, and production notes for 108 Wren Street.{% endblock %}
+{% block keywords %}108 Wren Street press kit, 108 Wren Street EPK, electronic press kit, short film press kit, film press kit download, production stills, film stills, behind the scenes, official trailer, 108 Wren Street trailer, director's statement, Josh Oremule, film synopsis, film credits, crew and credits, ARRI Alexa Mini, anamorphic short film, ambisonic sound design, film screenings UK, short film festival screenings, Sci-Fi London screening, Manchester New Voices, Edinburgh Short Film Night, RSVP film screening, indie sci-fi drama, media kit, press archive{% endblock %}
+{% block canonical %}{{ url_for('press_kit', _external=True) }}{% endblock %}
 {% block content %}
 {% set archive_url = "" %}
 {% set archive_ready = archive_url and archive_url.startswith("https://") %}
