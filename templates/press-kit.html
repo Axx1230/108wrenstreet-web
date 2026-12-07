@@ -10,7 +10,7 @@
 {% block keywords %}108 Wren Street press kit, 108 Wren Street EPK, electronic press kit, short film press kit, film press kit download, production stills, film stills, behind the scenes, official trailer, 108 Wren Street trailer, director's statement, Josh Oremule, film synopsis, film credits, crew and credits, ARRI Alexa Mini, anamorphic short film, ambisonic sound design, film screenings UK, short film festival screenings, Sci-Fi London screening, Manchester New Voices, Edinburgh Short Film Night, RSVP film screening, indie sci-fi drama, media kit, press archive{% endblock %}
 {% block canonical %}{{ url_for('press_kit', _external=True) }}{% endblock %}
 {% block content %}
-{% set archive_url = "" %}
+{% set archive_url = "https://drive.google.com/drive/folders/1gDFc3pitmbaeabH3UyyJ_dwKGkLzqfIQ?usp=drive_link" %}
 {% set archive_ready = archive_url and archive_url.startswith("https://") %}
 
 <!-- Press-kit hero and media/archive availability. -->
@@ -45,8 +45,7 @@
           <span class="pk-archive-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 16.5h7M8.5 9.5h3"/></svg>
           </span>
-          <span class="pk-archive-text"><strong>Open press archive</strong><small>GOOGLE DOC / ALL FILES &amp; DOWNLOADS</small></span>
-          <span class="pk-archive-arrow" aria-hidden="true">↗</span>
+          <span class="pk-archive-text"><strong>Open press archive</strong><small>GOOGLE DRIVE / ALL FILES &amp; DOWNLOADS</small></span>          <span class="pk-archive-arrow" aria-hidden="true">↗</span>
           <span class="pk-sr-only">(opens in a new tab)</span>
         </a>
       {% else %}
@@ -113,8 +112,7 @@
         <article class="still-card" data-still-category="{{ still.category }}">
           <button class="still-trigger" type="button" data-still-index="{{ loop.index0 }}" data-scene-name="{{ still.scene_name }}" data-category="{{ still.category }}" data-aspect-ratio="{{ still.aspect_ratio }}" data-camera="{{ still.camera }}" data-lens="{{ still.lens }}" data-download-url="{{ still.download_url }}" aria-label="View {{ still.scene_name }} still">
             <span class="pk-still-frame">
-              <img src="{{ still.image_url }}" alt="{{ still.title }}" loading="lazy" style="--still-ratio: {{ still.aspect_ratio_css }}">
-              <span class="pk-still-hover" aria-hidden="true">VIEW STILL ↗</span>
+              <span class="pk-still-frame"><img src="{{ url_for('static', filename='press-validation/clinic-one.JPG') }}" alt="Still from 108 Wren Street: the Memory Services clinic." loading="lazy" style="aspect-ratio: 2.39 / 1;"></span>
             </span>
             <span class="still-caption"><span><span class="pk-still-num">{{ "%02d"|format(loop.index) }}</span> {{ still.scene_name }}</span><span>{{ still.aspect_ratio }}</span></span>
           </button>
@@ -135,19 +133,17 @@
       </article>
       <article class="still-card" data-still-category="memories">
         <figure class="placeholder-still">
-          <span class="pk-still-frame"><img src="{{ url_for('static', filename='_press_validation/memory-one.png') }}" alt="Still from 108 Wren Street: a remembered moment." loading="lazy" style="aspect-ratio: 2.39 / 1;"></span>
-          <figcaption class="still-caption"><span><span class="pk-still-num">02</span> THE MEMORIES / I</span><span>PREVIEW</span></figcaption>
+          <span class="pk-still-frame"><img src="{{ url_for('static', filename='images/IMG_1496.JPG') }}" alt="Still from 108 Wren Street: a remembered moment." loading="lazy"></span>          <figcaption class="still-caption"><span><span class="pk-still-num">02</span> THE MEMORIES / I</span><span>PREVIEW</span></figcaption>
         </figure>
       </article>
       <article class="still-card" data-still-category="memories">
         <figure class="placeholder-still">
-          <span class="pk-still-frame"><img src="{{ url_for('static', filename='_press_validation/memory-two.png') }}" alt="Still from 108 Wren Street: a second remembered moment." loading="lazy" style="aspect-ratio: 2.39 / 1;"></span>
-          <figcaption class="still-caption"><span><span class="pk-still-num">03</span> THE MEMORIES / II</span><span>PREVIEW</span></figcaption>
+          <span class="pk-still-frame"><img src="{{ url_for('static', filename='images/IMG_1495.JPG') }}" alt="Still from 108 Wren Street: a second remembered moment." loading="lazy"></span>
         </figure>
       </article>
       <article class="still-card" data-still-category="behind-the-scenes">
         <figure class="placeholder-still">
-          <span class="pk-still-frame"><img src="{{ url_for('static', filename='images/temp-production.svg') }}" alt="Temporary concept illustration of a cinema camera on a dim set." loading="lazy" style="aspect-ratio: 2.39 / 1;"></span>
+          <span class="pk-still-frame"><img src="{{ url_for('static', filename='images/IMG_1506.JPG') }}" alt="Temporary concept illustration of a cinema camera on a dim set." loading="lazy" style="aspect-ratio: 2.39 / 1;"></span>
           <figcaption class="still-caption"><span><span class="pk-still-num">04</span> BEHIND THE SCENES / CONCEPT</span><span>TEMPORARY</span></figcaption>
         </figure>
       </article>
@@ -259,13 +255,13 @@
 <section class="pk-archive section-shell" id="archive" aria-labelledby="archive-title">
   <div class="section-heading">
     <div><p class="eyebrow">06 / PRESS ARCHIVE</p><h2 id="archive-title">Every file,<br><em>one link.</em></h2></div>
-    <span class="section-note">GOOGLE DOC<br>VIEW-ONLY ACCESS</span>
+    <span class="section-note">GOOGLE DRIVE<br>VIEW-ONLY ACCESS</span>
   </div>
   <div class="pk-archive-card">
     <div class="pk-archive-info">
       <p class="lede">The full press archive lives in one shared document: stills, posters, the trailer, the one-sheet and the EPK, each with its own download link.</p>
       <ol class="pk-steps">
-        <li><span>01</span><div><strong>Open the archive</strong><p>The Google Doc opens in a new tab. No sign-in is needed.</p></div></li>
+        <li><span>01</span><div><strong>Open the archive</strong><p>The Google Drive opens in a new tab. No sign-in is needed.</p></div></li>
         <li><span>02</span><div><strong>Choose an asset</strong><p>Files are grouped by type: stills, artwork, video and documents.</p></div></li>
         <li><span>03</span><div><strong>Download</strong><p>Follow the link next to each file to download the original.</p></div></li>
       </ol>
@@ -276,7 +272,7 @@
           <span class="pk-archive-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 16.5h7M8.5 9.5h3"/></svg>
           </span>
-          <span class="pk-archive-text"><strong>Open press archive</strong><small>GOOGLE DOC / ALL FILES</small></span>
+          <span class="pk-archive-text"><strong>Open press archive</strong><small>GOOGLE DRIVE / ALL FILES</small></span>
           <span class="pk-archive-arrow" aria-hidden="true">↗</span>
           <span class="pk-sr-only">(opens in a new tab)</span>
         </a>
