@@ -221,16 +221,20 @@
     <span class="section-note">SCREENINGS<br>AND TICKETS</span>
   </div>
   <div class="screenings">
-    <div class="screenings-heading"><p class="eyebrow">UPCOMING SCREENINGS</p><span class="eyebrow">108 WREN STREET</span></div>
+    <div class="screenings-heading"><p class="eyebrow">SCREENING DATES</p><span class="eyebrow">108 WREN STREET</span></div>
     {% for screening in screenings %}
       <article class="screening-card pk-ticket">
         <span class="pk-ticket-num" aria-hidden="true">{{ "%02d"|format(loop.index) }}</span>
         <div class="pk-ticket-body">
           <span class="eyebrow">{{ screening.city|upper }} / {{ screening.country|upper }}</span>
           <h3>{{ screening.name }}</h3>
-          <p>{{ screening.venue }} · {{ screening.display_time }}</p>
+          <p>{{ screening.venue }} · {{ screening.display_date }}</p>
         </div>
-        <button class="text-button rsvp-trigger" type="button" data-event-id="{{ screening.event_id }}" data-event-name="{{ screening.name }}" data-location="{{ screening.venue }}" data-date="{{ screening.starts_at }}">RSVP / TICKETS <span aria-hidden="true">→</span></button>
+        {% if screening.is_past %}
+          <span class="text-button" aria-disabled="true">PAST SCREENING / RSVP CLOSED</span>
+        {% else %}
+          <button class="text-button rsvp-trigger" type="button" data-event-id="{{ screening.event_id }}" data-event-name="{{ screening.name }}" data-location="{{ screening.venue }}" data-date="{{ screening.starts_at }}">RSVP / TICKETS <span aria-hidden="true">→</span></button>
+        {% endif %}
       </article>
     {% else %}
       <p class="gallery-empty">Screening details will be announced here.</p>
@@ -238,7 +242,7 @@
   </div>
 </section>
 
-<!-- Full film credits, shoot-day teams, and pending-headshot notice. -->
+<!-- Full film credits, consolidated crew list, and pending-headshot notice. -->
 <section class="pk-crew section-shell" id="credits" aria-labelledby="credits-title">
   <div class="section-heading">
     <div><p class="eyebrow">05 / FILM CREDITS</p><h2 id="credits-title">The people<br><em>behind the frame.</em></h2></div>
@@ -254,19 +258,9 @@
     <div><dt>PRODUCTION ASSISTANT</dt><dd>Kirt Brown</dd></div>
     <div><dt>EDITOR &amp; COLORIST</dt><dd>Lynn Thant Naing</dd></div>
   </dl>
-  <p class="eyebrow crew-days-heading">PRODUCTION TEAM BY SHOOT DAY</p>
+  <p class="eyebrow crew-days-heading">PRODUCTION TEAM</p>
   <div class="crew-day">
-    <p class="eyebrow">DAY 1</p>
-    <div class="crew-grid press-crew-grid">
-      <article class="crew-card"><span class="crew-initial" aria-hidden="true">JO</span><h3>Josh Oremule</h3><p>Director</p></article>
-      <article class="crew-card"><span class="crew-initial" aria-hidden="true">SK</span><h3>Sara Khethawatt</h3><p>Producer</p></article>
-      <article class="crew-card"><span class="crew-initial" aria-hidden="true">CS</span><h3>Christopher Spurgeon</h3><p>1st Assistant Director</p></article>
-      <article class="crew-card"><span class="crew-initial" aria-hidden="true">LN</span><h3>Lynn Thant Naing</h3><p>Director of Photography</p></article>
-      <article class="crew-card"><span class="crew-initial" aria-hidden="true">KB</span><h3>Kirt Brown</h3><p>Production Assistant</p></article>
-    </div>
-  </div>
-  <div class="crew-day">
-    <p class="eyebrow">DAY 2</p>
+    <p class="eyebrow">CREW</p>
     <div class="crew-grid press-crew-grid">
       <article class="crew-card"><span class="crew-initial" aria-hidden="true">JO</span><h3>Josh Oremule</h3><p>Director</p></article>
       <article class="crew-card"><span class="crew-initial" aria-hidden="true">SK</span><h3>Sara Khethawatt</h3><p>Producer</p></article>

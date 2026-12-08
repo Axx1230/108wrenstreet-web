@@ -11,6 +11,23 @@ CREATE TABLE IF NOT EXISTS memories (
 CREATE INDEX IF NOT EXISTS memories_category_created_at
     ON memories (category, created_at DESC);
 
+-- A few clearly attributed examples keep a new memory wall from appearing empty.
+INSERT INTO memories (body, author, category)
+SELECT 'She remembered the sound of rain on the kitchen window, and the tea we forgot to drink.',
+       'Wren Street', 'MEMORY'
+WHERE NOT EXISTS (
+    SELECT 1 FROM memories
+    WHERE body = 'She remembered the sound of rain on the kitchen window, and the tea we forgot to drink.'
+);
+
+INSERT INTO memories (body, author, category)
+SELECT 'The small, ordinary moments are the ones I carry.',
+       'Wren Street', 'LOVE'
+WHERE NOT EXISTS (
+    SELECT 1 FROM memories
+    WHERE body = 'The small, ordinary moments are the ones I carry.'
+);
+
 -- Screening reservations submitted by the website.
 CREATE TABLE IF NOT EXISTS rsvps (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

@@ -10,6 +10,23 @@
   if (!gsap || !ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
 
+  const documentRoot = document.documentElement;
+  let scrollBehaviorBeforeRefresh = null;
+  ScrollTrigger.addEventListener("refreshInit", () => {
+    if (scrollBehaviorBeforeRefresh !== null) return;
+    scrollBehaviorBeforeRefresh = documentRoot.style.scrollBehavior;
+    documentRoot.style.scrollBehavior = "auto";
+  });
+  ScrollTrigger.addEventListener("refresh", () => {
+    if (scrollBehaviorBeforeRefresh === null) return;
+    if (scrollBehaviorBeforeRefresh) {
+      documentRoot.style.scrollBehavior = scrollBehaviorBeforeRefresh;
+    } else {
+      documentRoot.style.removeProperty("scroll-behavior");
+    }
+    scrollBehaviorBeforeRefresh = null;
+  });
+
   const hardware = navigator.hardwareConcurrency || 8;
   const memory = navigator.deviceMemory || 8;
   const lowPowerDevice = hardware <= 4 || memory <= 4;

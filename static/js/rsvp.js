@@ -18,8 +18,16 @@
         location: button.dataset.location,
         date: button.dataset.date,
       };
+      const screeningDate = new Date(button.dataset.date);
       $("#rsvp-event-details").textContent =
-        `${button.dataset.eventName} · ${button.dataset.location} · ${new Date(button.dataset.date).toLocaleString()}`;
+        `${button.dataset.eventName} · ${button.dataset.location} · ${screeningDate.toLocaleString("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          hourCycle: "h23",
+        })}`;
       $("#rsvp-form").reset();
       $("#rsvp-event-id").value = button.dataset.eventId;
       $("#rsvp-title").innerHTML = "Save your<br><em>seat.</em>";

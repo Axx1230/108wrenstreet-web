@@ -665,8 +665,11 @@ h2 em,
 
 .card-back-title {
   font-family: var(--font-serif);
-  font-size: 3.5rem;
+  max-width: 100%;
+  padding: 0 1.25rem;
+  font-size: clamp(2.1rem, 5vw, 2.8rem);
   line-height: 1.05;
+  text-align: center;
 }
 
 .flip-hint {
@@ -1212,6 +1215,14 @@ h2 em,
 
 .form-feedback.is-error {
   color: #fda4af;
+}
+
+.form-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: .58rem;
+  line-height: 1.6;
 }
 
 .memory-wall {
@@ -1871,16 +1882,38 @@ dialog {
   }
 
   .nav-toggle-icon {
+    position: relative;
     width: 18px;
     height: 12px;
     border-top: 1px solid currentColor;
     border-bottom: 1px solid currentColor;
   }
 
-  .nav-toggle[aria-expanded="true"] .nav-toggle-icon {
+  .nav-toggle-icon::before,
+  .nav-toggle-icon::after {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    width: 18px;
     height: 1px;
-    border-bottom: 0;
+    background: currentColor;
+    content: "";
+    transition: transform .2s ease;
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-icon {
+    height: 0;
+    border: 0;
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-icon::before {
+    top: -1px;
     transform: rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-icon::after {
+    top: -1px;
+    transform: rotate(-45deg);
   }
 
   .site-nav {
@@ -2132,8 +2165,17 @@ dialog {
   }
 
   .memorial-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
+  }
+
+  .memory-form {
+    order: 0;
+  }
+
+  .memory-wall {
+    min-width: 0;
+    order: 1;
   }
 
   .filter-bar {
@@ -4672,16 +4714,38 @@ a.pk-archive-cta:focus-visible {
   }
 
   .nav-toggle-icon {
+    position: relative;
     width: 18px;
     height: 12px;
     border-top: 1px solid currentColor;
     border-bottom: 1px solid currentColor;
   }
 
-  .nav-toggle[aria-expanded="true"] .nav-toggle-icon {
+  .nav-toggle-icon::before,
+  .nav-toggle-icon::after {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    width: 18px;
     height: 1px;
-    border-bottom: 0;
+    background: currentColor;
+    content: "";
+    transition: transform .2s ease;
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-icon {
+    height: 0;
+    border: 0;
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-icon::before {
+    top: -1px;
     transform: rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded="true"] .nav-toggle-icon::after {
+    top: -1px;
+    transform: rotate(-45deg);
   }
 
   .site-nav {

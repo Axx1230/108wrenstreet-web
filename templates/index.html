@@ -79,7 +79,7 @@
 <!-- Memory-vault: three interactive artifacts, enhanced by scroll-driven GSAP. -->
 <section class="vault section-shell" id="memory-vault" aria-labelledby="vault-title">
   <div class="section-heading">
-    <div><p class="eyebrow">01 / CASE RECONSTRUCTION</p><h2 id="vault-title">Forget the past.<br><em>Remember now.</em></h2></div>
+    <div><p class="eyebrow">01 / MEMORY VAULT</p><h2 id="vault-title">Forget the past.<br><em>Remember now.</em></h2></div>
     <p class="section-note">THREE OBJECTS LOGGED<br>FRAGILITY: HIGH</p>
   </div>
   <div class="vault-scroll-track" aria-label="Memory Vault interactive archive">
@@ -145,7 +145,7 @@
 <!-- Reconstruction: desktop-pinned sequence of three memory fragments. -->
 <section class="reconstruction section-shell" aria-label="Memory reconstruction sequence">
   <div class="reconstruction-copy">
-    <p class="eyebrow">02 / MEMORY VAULT</p><h2>What do you keep<br>when you <em>let go?</em></h2>
+    <p class="eyebrow">02 / MEMORY RECONSTRUCTION</p><h2>What do you keep<br>when you <em>let go?</em></h2>
     <p>Move through the fragments. The shape of a life is never just one thing.</p>
     <span class="eyebrow">THREE FRAGMENTS / ONE SHARED MEMORY</span>
   </div>
@@ -176,6 +176,7 @@
       </select>
       <button class="button button-primary" type="submit">LEAVE A MEMORY <span aria-hidden="true">→</span></button>
       <p class="form-feedback" id="memory-feedback" role="status" aria-live="polite"></p>
+      <p class="form-note">To keep the wall healthy, submissions are limited to five per hour per network.</p>
     </form>
     <div class="memory-wall">
       <div class="filter-bar" role="group" aria-label="Filter memories by category">
@@ -192,10 +193,7 @@
     </div>
   </div>
 </section>
-<!-- Where to watch: external backlink to the full film + screenings. -->
-{% set watch_url = "https://moviecats.netlify.app/" %}
-{% set watch_platform = "MOVIECATS" %}
-{% set watch_ready = watch_url and watch_url.startswith("https://") %}
+<!-- Where to watch: public release information and screenings. -->
 <section class="watch section-shell" id="watch" aria-labelledby="watch-title">
   <div class="section-heading">
     <div><p class="eyebrow accent-amber">04 / WHERE TO WATCH</p><h2 id="watch-title">See the film<br><em>in full.</em></h2></div>
@@ -205,7 +203,7 @@
   <div class="watch-box">
     <div class="watch-copy">
       <p class="eyebrow">CASE FILE #143 / PUBLIC RELEASE</p>
-      <p class="lede">At Wren Street Memory Services, a client agrees to an extraction that can't be undone. But the memories he came to erase hold more than pain: a small lie, a confession over coffee, a promise made beneath an oak tree. Watch the full short film online, or see it on the big screen at one of our upcoming screenings.</p>
+      <p class="lede">At Wren Street Memory Services, a client agrees to an extraction that can't be undone. But the memories he came to erase hold more than pain: a small lie, a confession over coffee, a promise made beneath an oak tree. The full short film will be available here when its release is announced.</p>
       <dl class="watch-facts">
         <div><dt>FORMAT</dt><dd>Short film</dd></div>
         <div><dt>GENRE</dt><dd>Sci-fi drama</dd></div>
@@ -214,22 +212,17 @@
     </div>
 
     <div class="watch-options">
-      {% if watch_ready %}
-        <a class="watch-cta" href="{{ watch_url }}" target="_blank" rel="noopener">
-          <span class="watch-cta-icon" aria-hidden="true">▶</span>
-          <span class="watch-cta-text"><strong>Watch the full film</strong><small>{{ watch_platform }} / STREAM ONLINE</small></span>
-          <span class="watch-cta-arrow" aria-hidden="true">↗</span>
-          <span class="pk-sr-only">(opens in a new tab)</span>
-        </a>
-      {% else %}
-        <span class="watch-cta is-pending" aria-disabled="true">
-          <span class="watch-cta-icon" aria-hidden="true">▶</span>
-          <span class="watch-cta-text"><strong>Full film</strong><small>ONLINE RELEASE / COMING SOON</small></span>
-        </span>
-      {% endif %}
+      <span class="watch-cta is-pending" aria-disabled="true">
+        <span class="watch-cta-icon" aria-hidden="true">▶</span>
+        <span class="watch-cta-text"><strong>Full film / Coming soon</strong><small>ONLINE RELEASE</small></span>
+      </span>
 
       <a class="watch-link" href="/press#screenings"><span>FESTIVAL &amp; CINEMA SCREENINGS</span><span>RSVP →</span></a>
-      <a class="watch-link" href="/press#trailer"><span>OFFICIAL TRAILER</span><span>PLAY →</span></a>
+      {% if trailer_available %}
+        <a class="watch-link" href="/press#trailer"><span>OFFICIAL TRAILER</span><span>PLAY →</span></a>
+      {% else %}
+        <a class="watch-link" href="/press#trailer"><span>OFFICIAL TRAILER</span><span>COMING SOON</span></a>
+      {% endif %}
       <a class="watch-link" href="/press"><span>PRESS KIT &amp; STILLS</span><span>OPEN →</span></a>
       <p class="download-note">AVAILABILITY MAY VARY BY REGION.</p>
     </div>
@@ -253,17 +246,7 @@
     <div class="crew">
       <p class="eyebrow">THE PEOPLE BEHIND THE FRAME</p>
       <div class="crew-day">
-        <p class="eyebrow">DAY 1</p>
-        <div class="crew-grid">
-          <article class="crew-card"><span class="crew-initial">JO</span><h3>Josh Oremule</h3><p>Director</p></article>
-          <article class="crew-card"><span class="crew-initial">SK</span><h3>Sara Khethawatt</h3><p>Producer</p></article>
-          <article class="crew-card"><span class="crew-initial">CS</span><h3>Christopher Spurgeon</h3><p>1st Assistant Director</p></article>
-          <article class="crew-card"><span class="crew-initial">LN</span><h3>Lynn Thant Naing</h3><p>Director of Photography</p></article>
-          <article class="crew-card"><span class="crew-initial">KB</span><h3>Kirt Brown</h3><p>Production Assistant</p></article>
-        </div>
-      </div>
-      <div class="crew-day">
-        <p class="eyebrow">DAY 2</p>
+        <p class="eyebrow">PRODUCTION CREW</p>
         <div class="crew-grid">
           <article class="crew-card"><span class="crew-initial">JO</span><h3>Josh Oremule</h3><p>Director</p></article>
           <article class="crew-card"><span class="crew-initial">SK</span><h3>Sara Khethawatt</h3><p>Producer</p></article>

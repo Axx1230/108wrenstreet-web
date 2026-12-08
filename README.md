@@ -23,7 +23,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Open <http://127.0.0.1:5000>. The SQLite database is initialized from `schema.sql` when the Flask app starts. Existing databases are migrated to allow the `FAMILY` memory category without removing saved memories. Set `DATABASE_PATH` to use a different database file.
+Open <http://127.0.0.1:5000>. The SQLite database is initialized from `schema.sql` when the Flask app starts. Existing databases are migrated to allow the `FAMILY` memory category without removing saved memories, and three clearly attributed starter memories are inserted only if they are missing. Memory submissions are limited to five per client address per hour; the limiter is process-local and resets when the app restarts. Set `DATABASE_PATH` to use a different database file.
 
 The opening appointment scene pushes in as you scroll, and section content reveals from the direction of travel, then recedes when you scroll back. On desktop, the memory-vault artifacts use Lenis and GSAP ScrollTrigger for a pinned 3D depth sequence. If Lenis is unavailable, the vault uses native scrolling; mobile, reduced-motion, and no-GSAP environments keep all artifact cards in a readable vertical layout.
 

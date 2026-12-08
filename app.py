@@ -1,6 +1,12 @@
+import hashlib
+import hmac
 import os
 import re
+import secrets
 import sqlite3
+import threading
+import time
+from datetime import datetime
 from pathlib import Path
 
 
@@ -12,6 +18,11 @@ from flask import Flask, g, jsonify, redirect, render_template, request, url_for
 BASE_DIR = Path(__file__).resolve().parent
 DATABASE = Path(os.environ.get("DATABASE_PATH", BASE_DIR / "database.db"))
 SCHEMA = BASE_DIR / "schema.sql"
+MEMORY_RATE_LIMIT = 5
+MEMORY_RATE_WINDOW_SECONDS = 60 * 60
+_memory_rate_limit_secret = secrets.token_bytes(32)
+_memory_submission_times = {}
+_memory_submission_lock = threading.Lock()
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 32 * 1024
@@ -74,6 +85,17 @@ def initialize_database():
                 "CREATE INDEX memories_category_created_at "
                 "ON memories (category, created_at DESC)"
             )
+        db.execute(
+            "INSERT INTO memories (body, author, category) "
+            "SELECT ?, ?, ? WHERE NOT EXISTS "
+            "(SELECT 1 FROM memories WHERE body = ?)",
+            (
+                "Every Sunday, Dad called just to ask what I was cooking.",
+                "Wren Street",
+                "FAMILY",
+                "Every Sunday, Dad called just to ask what I was cooking.",
+            ),
+        )
 
 
 def get_gallery_assets():
@@ -112,7 +134,48 @@ def get_screenings():
         "SELECT event_id, city, country, name, venue, starts_at, display_time "
         "FROM screenings ORDER BY starts_at"
     ).fetchall()
-    return [dict(row) for row in rows]
+    screenings = []
+    now = datetime.now()
+    for row in rows:
+        screening = dict(row)
+        starts_at = datetime.fromisoformat(screening["starts_at"])
+        screening["display_date"] = starts_at.strftime("%d %b %Y, %H:%M")
+        screening["is_past"] = starts_at <= now
+        screenings.append(screening)
+    return screenings
+
+
+def memory_rate_limited():
+    """Allow at most five memory submissions per client address each hour."""
+    forwarded_addresses = request.access_route
+    address = forwarded_addresses[-1] if forwarded_addresses else request.remote_addr
+    client_key = hmac.new(
+        _memory_rate_limit_secret,
+        (address or "unknown").encode("utf-8"),
+        hashlib.sha256,
+    ).digest()
+    now = time.monotonic()
+    cutoff = now - MEMORY_RATE_WINDOW_SECONDS
+
+    with _memory_submission_lock:
+        expired_keys = [
+            key for key, timestamps in _memory_submission_times.items()
+            if not timestamps or timestamps[-1] <= cutoff
+        ]
+        for key in expired_keys:
+            del _memory_submission_times[key]
+
+        recent = [
+            timestamp
+            for timestamp in _memory_submission_times.get(client_key, [])
+            if timestamp > cutoff
+        ]
+        if len(recent) >= MEMORY_RATE_LIMIT:
+            _memory_submission_times[client_key] = recent
+            return True
+        recent.append(now)
+        _memory_submission_times[client_key] = recent
+        return False
 
 
 def get_trailer_chapters():
@@ -143,13 +206,13 @@ def json_payload(required_fields):
 @app.get("/")
 def home():
     """Render the main narrative experience."""
-    return render_template("index.html")
+    return render_story()
 
 
 @app.get("/oak-tree")
 def oak_tree():
     """Deep-link directly to the memory-wall page section."""
-    return render_template("index.html", page_section="oak-tree")
+    return render_story(page_section="oak-tree")
 
 
 @app.get("/epk")
@@ -161,7 +224,17 @@ def epk():
 @app.get("/collaborate")
 def collaborate():
     """Deep-link directly to the collaborator form."""
-    return render_template("index.html", page_section="collaborate")
+    return render_story(page_section="collaborate")
+
+
+def render_story(page_section=None):
+    """Render the story page with media availability for conditional links."""
+    trailer_file = BASE_DIR / "static" / "videos" / "official-trailer.mp4"
+    return render_template(
+        "index.html",
+        page_section=page_section,
+        trailer_available=trailer_file.is_file(),
+    )
 
 
 @app.get("/api/memories")
@@ -232,6 +305,9 @@ def create_memory():
     if category not in {"LOVE", "LOSS", "MEMORY", "PEOPLE", "FAMILY"}:
         return jsonify(error="Choose a valid memory category."), 400
 
+    if memory_rate_limited():
+        return jsonify(error="Please wait before posting another memory."), 429
+
     cursor = get_db().execute(
         "INSERT INTO memories (body, author, category) VALUES (?, ?, ?)",
         (body, author, category),
@@ -256,11 +332,13 @@ def create_rsvp():
     email = payload["email"].strip()
     seats = payload.get("seats", 1)
     screening = get_db().execute(
-        "SELECT 1 FROM screenings WHERE event_id = ?",
+        "SELECT starts_at FROM screenings WHERE event_id = ?",
         (event_id,),
     ).fetchone()
     if screening is None:
         return jsonify(error="Choose a valid screening."), 400
+    if datetime.fromisoformat(screening["starts_at"]) <= datetime.now():
+        return jsonify(error="RSVPs are closed for this screening."), 400
     if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
         return jsonify(error="Enter a valid email address."), 400
     if len(event_id) > 100 or len(name) > 100 or len(email) > 254:
