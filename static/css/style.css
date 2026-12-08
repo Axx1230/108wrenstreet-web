@@ -5099,3 +5099,24 @@ a.watch-cta:hover .watch-cta-arrow { transform: translate(3px, -3px); }
   .watch-facts { grid-template-columns: 1fr; }
   .watch-facts > div + div { padding-left: 0; border-left: 0; }
 }
+
+@media (max-width: 767px) {
+  .memorial .memorial-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .memorial .memory-form {
+    grid-column: 1;
+    order: 0;
+  }
+
+  .memorial .memory-wall {
+    grid-column: 1;
+    order: 1;
+  }
+
+  .memorial .memory-feed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
