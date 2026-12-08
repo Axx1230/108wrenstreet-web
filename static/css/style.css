@@ -2924,6 +2924,15 @@ a.press-download-link:hover {
   border-top: 1px solid var(--border-active);
 }
 
+.pk-full-credits {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 1.5rem 0 2rem;
+}
+
+.crew-days-heading {
+  margin-bottom: .8rem;
+}
+
 .pk-credits > div {
   padding: 1rem 1rem 0 0;
 }
