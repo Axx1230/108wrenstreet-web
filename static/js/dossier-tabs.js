@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  // This module implements an accessible dossier tab switcher. It updates
+  // selected state, panel labeling, and redacted text shown in the active file.
   const $ = window.WrenSite.$;
   const $$ = window.WrenSite.$$;
   const tabs = $$(".dossier-tab");

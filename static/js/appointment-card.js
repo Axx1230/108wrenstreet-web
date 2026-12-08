@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  // This module turns the opening appointment card into a clickable and
+  // drag-flippable element; pointer capture keeps a horizontal drag reliable.
   const $ = window.WrenSite.$;
   const card = $(".appointment-card");
   if (!card) return;

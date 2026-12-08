@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  // The press-gallery module filters still categories and controls a native
+  // lightbox, including metadata, downloads, and previous/next keyboard navigation.
   const $ = window.WrenSite.$;
   const $$ = window.WrenSite.$$;
   const cards = $$(".still-card");

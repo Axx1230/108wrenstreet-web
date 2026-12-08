@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  // Trailer chapter controls seek the press-kit video to marker timestamps
+  // and report invalid or unavailable positions through a status element.
   const $ = window.WrenSite.$;
   const $$ = window.WrenSite.$$;
   const video = $(".press-trailer");

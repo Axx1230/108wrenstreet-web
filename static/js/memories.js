@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  // This module loads, filters, renders, and submits memory-wall entries.
+  // A shared API helper handles JSON requests and normalized server errors.
   const $ = window.WrenSite.$;
   const $$ = window.WrenSite.$$;
   const observeScrollReveal = window.WrenSite.observeScrollReveal;

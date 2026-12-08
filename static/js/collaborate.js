@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  // This module submits the collaboration form to Web3Forms, updates button
+  // feedback, and restores the submit control after success or failure.
   const $ = window.WrenSite.$;
 
   $("#collaborate-form")?.addEventListener("submit", async (event) => {

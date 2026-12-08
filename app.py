@@ -1,3 +1,11 @@
+"""Flask application for the 108 Wren Street website.
+
+This module starts the web server, initializes SQLite, prepares page and API
+responses, validates visitor submissions, and applies small application-wide
+settings such as static-file caching and upload limits.
+"""
+
+# Standard-library imports provide security, timing, database, and path helpers.
 import hashlib
 import hmac
 import os
@@ -9,7 +17,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-
+# Flask imports provide the application object, request context, and HTML/JSON responses.
 from flask import Flask, g, jsonify, redirect, render_template, request, url_for
 
 
@@ -18,6 +26,9 @@ from flask import Flask, g, jsonify, redirect, render_template, request, url_for
 BASE_DIR = Path(__file__).resolve().parent
 DATABASE = Path(os.environ.get("DATABASE_PATH", BASE_DIR / "database.db"))
 SCHEMA = BASE_DIR / "schema.sql"
+
+# Memory submissions are limited before they reach SQLite to reduce accidental
+# flooding. The secret makes the per-address lookup key different on restarts.
 MEMORY_RATE_LIMIT = 5
 MEMORY_RATE_WINDOW_SECONDS = 60 * 60
 _memory_rate_limit_secret = secrets.token_bytes(32)
@@ -25,7 +36,9 @@ _memory_submission_times = {}
 _memory_submission_lock = threading.Lock()
 
 app = Flask(__name__)
+# Reject requests whose combined body is larger than 32 KB.
 app.config["MAX_CONTENT_LENGTH"] = 32 * 1024
+# Keep immutable static assets in the browser cache for one day.
 app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 86400
 
 
@@ -42,6 +55,8 @@ def add_cache_headers(response):
 
 def get_db():
     """Return the request-local SQLite connection and enable named row access."""
+    # Flask's g object lives only for the duration of one incoming request,
+    # so each request receives at most one database connection.
     if "db" not in g:
         g.db = sqlite3.connect(DATABASE)
         g.db.row_factory = sqlite3.Row
@@ -59,7 +74,10 @@ def initialize_database():
     """Create database tables and migrate the legacy memory category list."""
     DATABASE.parent.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(DATABASE) as db:
+        # executescript runs every CREATE TABLE/INDEX/INSERT statement in schema.sql.
         db.executescript(SCHEMA.read_text(encoding="utf-8"))
+        # Detect an older memories table that lacks the FAMILY category, then
+        # recreate it while preserving every existing row.
         memory_schema = db.execute(
             "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'memories'"
         ).fetchone()
@@ -108,6 +126,8 @@ def get_gallery_assets():
     static_root = (BASE_DIR / "static").resolve()
     assets = []
     for row in rows:
+        # Reject absolute paths, parent-directory traversal, files outside static/,
+        # malformed aspect ratios, and assets whose files do not exist.
         image_path = Path(row["image_path"])
         download_path = Path(row["download_path"])
         if image_path.is_absolute() or download_path.is_absolute() or ".." in image_path.parts or ".." in download_path.parts:
@@ -130,6 +150,8 @@ def get_gallery_assets():
 
 def get_screenings():
     """Load screening records for the public press page."""
+    # ISO timestamps allow sorting and date parsing before a friendlier label
+    # is added for the template.
     rows = get_db().execute(
         "SELECT event_id, city, country, name, venue, starts_at, display_time "
         "FROM screenings ORDER BY starts_at"
@@ -147,6 +169,8 @@ def get_screenings():
 
 def memory_rate_limited():
     """Allow at most five memory submissions per client address each hour."""
+    # Use the final address exposed by the proxy chain as the client identity.
+    # The HMAC hides raw addresses in the process-local in-memory dictionary.
     forwarded_addresses = request.access_route
     address = forwarded_addresses[-1] if forwarded_addresses else request.remote_addr
     client_key = hmac.new(
@@ -157,6 +181,7 @@ def memory_rate_limited():
     now = time.monotonic()
     cutoff = now - MEMORY_RATE_WINDOW_SECONDS
 
+    # Remove old timestamps and only count submissions within the current hour.
     with _memory_submission_lock:
         expired_keys = [
             key for key, timestamps in _memory_submission_times.items()
@@ -194,6 +219,8 @@ def get_trailer_chapters():
 
 def json_payload(required_fields):
     """Parse a JSON object and require non-empty string values for the named fields."""
+    # silent=True prevents malformed JSON from triggering a framework HTML error;
+    # this API consistently returns JSON instead.
     payload = request.get_json(silent=True)
     if not isinstance(payload, dict):
         return None, (jsonify(error="A JSON object is required."), 400)
@@ -203,6 +230,9 @@ def json_payload(required_fields):
     return payload, None
 
 
+# Public story routes.
+# All of these pages share render_story(); page_section tells the template
+# which section should receive initial deep-link focus.
 @app.get("/")
 def home():
     """Render the main narrative experience."""
@@ -240,6 +270,7 @@ def render_story(page_section=None):
 @app.get("/api/memories")
 def get_memories():
     """Return the newest 100 memories for ALL or one validated category."""
+    # Normalizing the query argument makes valid categories case-insensitive.
     category = request.args.get("category", "ALL").strip().upper()
     allowed_categories = {"ALL", "LOVE", "LOSS", "MEMORY", "PEOPLE", "FAMILY"}
     if category not in allowed_categories:
@@ -308,6 +339,7 @@ def create_memory():
     if memory_rate_limited():
         return jsonify(error="Please wait before posting another memory."), 429
 
+    # Parameter placeholders prevent visitor text from being interpreted as SQL.
     cursor = get_db().execute(
         "INSERT INTO memories (body, author, category) VALUES (?, ?, ?)",
         (body, author, category),
@@ -420,6 +452,7 @@ def sitemap_xml():
 
 @app.errorhandler(413)
 def request_too_large(_error):
+    """Return JSON for API requests and a themed page for browser requests."""
     if request.path.startswith("/api/"):
         return jsonify(error="The submitted form is too large."), 413
     return render_template(
@@ -431,6 +464,7 @@ def request_too_large(_error):
 
 @app.errorhandler(404)
 def page_not_found(_error):
+    """Distinguish missing API resources from missing HTML pages."""
     if request.path.startswith("/api/"):
         return jsonify(error="API endpoint not found."), 404
     return render_template(
@@ -443,6 +477,7 @@ def page_not_found(_error):
 
 @app.errorhandler(405)
 def method_not_allowed(_error):
+    """Explain requests that use an unsupported HTTP method."""
     if request.path.startswith("/api/"):
         return jsonify(error="Method not allowed."), 405
     return render_template(
@@ -455,6 +490,7 @@ def method_not_allowed(_error):
 
 @app.errorhandler(500)
 def internal_server_error(_error):
+    """Hide unexpected server details while keeping the response easy to read."""
     if request.path.startswith("/api/"):
         return jsonify(error="An internal server error occurred."), 500
     return render_template(
@@ -467,6 +503,7 @@ def internal_server_error(_error):
 
 @app.errorhandler(505)
 def unsupported_http_version(_error):
+    """Handle a protocol-level error with the same API/HTML split as the others."""
     if request.path.startswith("/api/"):
         return jsonify(error="HTTP version not supported."), 505
     return render_template(
@@ -477,9 +514,12 @@ def unsupported_http_version(_error):
     ), 505
 
 
+# Initialize once before the server begins accepting requests. This creates
+# missing tables, repairs supported schema changes, and installs starter rows.
 with app.app_context():
     initialize_database()
 
 
 if __name__ == "__main__":
+    # FLASK_DEBUG enables debug mode only when explicitly requested by the environment.
     app.run(debug=os.environ.get("FLASK_DEBUG") == "1")

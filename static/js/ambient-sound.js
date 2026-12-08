@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  // Creates a quiet browser-generated tone on demand and toggles its gain.
+  // No audio file is downloaded, and playback starts only after user consent.
   const $ = window.WrenSite.$;
   const toggle = $(".sound-toggle");
   if (!toggle) return;

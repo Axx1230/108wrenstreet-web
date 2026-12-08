@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  // This module owns scroll-driven cinematic sequences. It guards against
+  // unavailable GSAP/ScrollTrigger, low-power devices, and reduced motion.
   const $ = window.WrenSite.$;
   const $$ = window.WrenSite.$$;
   const reducedMotion = window.WrenSite.reducedMotion;

@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  // The secret-memory Easter egg uses a staged interaction: discover, leave,
+  // unlock, and finally open a native modal containing the hidden memory.
   const $ = window.WrenSite.$;
   const zone = $(".memory-secret-zone");
   const trigger = $("#secret-memory-trigger");

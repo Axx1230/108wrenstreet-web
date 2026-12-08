@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  // Memory artifacts open a native dialog populated from a small in-page
+  // script object. The optional audio control creates a brief tone locally.
   const $ = window.WrenSite.$;
   const $$ = window.WrenSite.$$;
   const dialog = $("#artifact-dialog");

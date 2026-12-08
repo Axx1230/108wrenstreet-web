@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  // Navigation behavior: open/close the mobile menu and highlight the section
+  // closest to the current reading position without running work every scroll tick.
   const $ = window.WrenSite.$;
   const $$ = window.WrenSite.$$;
   const navLinks = $$(".site-nav a");

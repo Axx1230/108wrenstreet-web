@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  // This module tracks which reveal targets enter or leave the viewport.
+  // It supplies direction-aware offsets and stagger delays for CSS transitions.
   const $$ = window.WrenSite.$$;
   const reducedMotion = window.WrenSite.reducedMotion;
   let observer = null;

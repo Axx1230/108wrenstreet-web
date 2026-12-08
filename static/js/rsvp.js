@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  // This module opens screening RSVP dialogs, validates the submission through
+  // the local API, and creates a downloadable .ics calendar event after success.
   const $ = window.WrenSite.$;
   const $$ = window.WrenSite.$$;
   const requestJSON = window.WrenSite.requestJSON;

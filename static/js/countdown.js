@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  // Renders a self-contained countdown used by the appointment scene.
+  // It starts in memory on page load and does not need a server timestamp.
   const $ = window.WrenSite.$;
   const countdown = $("#countdown");
   if (!countdown) return;
