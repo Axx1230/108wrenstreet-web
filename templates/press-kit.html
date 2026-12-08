@@ -112,7 +112,7 @@
         <article class="still-card" data-still-category="{{ still.category }}">
           <button class="still-trigger" type="button" data-still-index="{{ loop.index0 }}" data-scene-name="{{ still.scene_name }}" data-category="{{ still.category }}" data-aspect-ratio="{{ still.aspect_ratio }}" data-camera="{{ still.camera }}" data-lens="{{ still.lens }}" data-download-url="{{ still.download_url }}" aria-label="View {{ still.scene_name }} still">
             <span class="pk-still-frame">
-              <span class="pk-still-frame"><img src="{{ url_for('static', filename='press-validation/clinic-one.JPG') }}" alt="Still from 108 Wren Street: the Memory Services clinic." loading="lazy" style="aspect-ratio: 2.39 / 1;"></span>
+              <img src="{{ still.image_url }}" alt="Still from 108 Wren Street: {{ still.scene_name }}." loading="lazy" style="aspect-ratio: {{ still.aspect_ratio_css }};">
             </span>
             <span class="still-caption"><span><span class="pk-still-num">{{ "%02d"|format(loop.index) }}</span> {{ still.scene_name }}</span><span>{{ still.aspect_ratio }}</span></span>
           </button>
@@ -127,23 +127,24 @@
     <div class="still-grid" id="still-grid">
       <article class="still-card" data-still-category="clinic">
         <figure class="placeholder-still">
-          <span class="pk-still-frame"><img src="{{ url_for('static', filename='_press_validation/clinic-one.png') }}" alt="Still from 108 Wren Street: the Memory Services clinic." loading="lazy" style="aspect-ratio: 2.39 / 1;"></span>
+          <span class="pk-still-frame"><img src="{{ url_for('static', filename='_press_validation/clinic-one.JPG') }}" alt="Still from 108 Wren Street: the Memory Services clinic." loading="lazy" style="aspect-ratio: 2.39 / 1;"></span>
           <figcaption class="still-caption"><span><span class="pk-still-num">01</span> THE CLINIC</span><span>PREVIEW</span></figcaption>
         </figure>
       </article>
       <article class="still-card" data-still-category="memories">
         <figure class="placeholder-still">
-          <span class="pk-still-frame"><img src="{{ url_for('static', filename='images/IMG_1496.JPG') }}" alt="Still from 108 Wren Street: a remembered moment." loading="lazy"></span>          <figcaption class="still-caption"><span><span class="pk-still-num">02</span> THE MEMORIES / I</span><span>PREVIEW</span></figcaption>
+          <span class="pk-still-frame"><img src="{{ url_for('static', filename='_press_validation/IMG_1496.JPG') }}" alt="Still from 108 Wren Street: a remembered moment." loading="lazy"></span>
+          <figcaption class="still-caption"><span><span class="pk-still-num">02</span> THE MEMORIES / I</span><span>PREVIEW</span></figcaption>
         </figure>
       </article>
       <article class="still-card" data-still-category="memories">
         <figure class="placeholder-still">
-          <span class="pk-still-frame"><img src="{{ url_for('static', filename='images/IMG_1495.JPG') }}" alt="Still from 108 Wren Street: a second remembered moment." loading="lazy"></span>
+          <span class="pk-still-frame"><img src="{{ url_for('static', filename='_press_validation/IMG_1495.JPG') }}" alt="Still from 108 Wren Street: a second remembered moment." loading="lazy"></span>
         </figure>
       </article>
       <article class="still-card" data-still-category="behind-the-scenes">
         <figure class="placeholder-still">
-          <span class="pk-still-frame"><img src="{{ url_for('static', filename='images/IMG_1506.JPG') }}" alt="Temporary concept illustration of a cinema camera on a dim set." loading="lazy" style="aspect-ratio: 2.39 / 1;"></span>
+          <span class="pk-still-frame"><img src="{{ url_for('static', filename='_press_validation/IMG_1506.JPG') }}" alt="Temporary concept illustration of a cinema camera on a dim set." loading="lazy" style="aspect-ratio: 2.39 / 1;"></span>
           <figcaption class="still-caption"><span><span class="pk-still-num">04</span> BEHIND THE SCENES / CONCEPT</span><span>TEMPORARY</span></figcaption>
         </figure>
       </article>
