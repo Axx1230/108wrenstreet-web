@@ -1527,6 +1527,14 @@ h2 em,
   gap: .65rem;
 }
 
+.crew-day + .crew-day {
+  margin-top: 1.4rem;
+}
+
+.crew-day > .eyebrow {
+  margin-bottom: .65rem;
+}
+
 .crew-card {
   min-width: 0;
   padding: 1rem;
